@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard | IrrigaPath{% endblock %}
+{% block content %}
+<h1 class="h4 mb-3">Dashboard</h1>
+<div class="row g-3">
+    <div class="col-md-8">
+        <div class="card"><div class="class-body">
+            <h2 class="h5">Upcoming harvests</h2>
+            <table class="table table-sm">
+                <thead><tr><th>Parcel</th><th>Crop</th><th>Sowing</th><th>Estimated harvest</th></tr></thead>
+                <tbody>
+                    {% for pl, parcel, crop in upcoming %}
+                    <tr>
+                        <td>{{ parcel.name }}</td>
+                        <td>{{ crop.name }}</td>
+                        <td>{{ pl.sowing_date }}</td>
+                        <td>{{ pl.expected_harvest_date or '_' }}</td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="4">No data available</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div></div>
+    </div>
+    <div class="col-md-4">
+        <div class="card"><div class="class-body">
+            <h2 class="h6">Weather</h2>
+            {% for p in parcels %}
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <div>{{ p.name }}</div>
+                    <a class="btn btn-sm btn-outline-success" href="/parcels/{{p.id}}/weather">Update forecasts</a>
+                </div>
+            {% else %}
+                <p>First add a parcel.</p>
+            {% endfor %}
+        </div></div>
+    </div>
+    <div class="card mt-3">
+        <div class="card-header">Weather (3 days)</div>
+        <div class="card-body">
+            {% if parcels|length == 0 %}
+                <p class="text-muted mb-0">Add a parcel to see forecasts.</p>
+            {% else %}
+                <div class="row g-3">
+                    {% for p in parcels %}
+                        <div class="col-md-6 col-lg-4">
+                            <div class="border rounded p-2 h-100">
+                                <h6 class="mb-2">{{ p.name }}</h6>
+                                {% if p.latitude is none or p.longitude is none %}
+                                    <p class="text-muted mb-0">No location yet.</p>
+                                {% else %}
+                                    {% set days = wx_by_parcel.get(p.id) or [] %}
+                                    {% if days %}
+                                        <table class="table table-sm mb-0">
+                                            <thead><tr><th>Date</th><th>Min</th><th>Max</th><th>Rain</th></tr></thead>
+                                            <tbody>
+                                                {% for d in days %}
+                                                <tr>
+                                                    <td>{{ d.date }}</td>
+                                                    <td>{{ d.tmin if d.tmin is not none else "_" }} °C</td>
+                                                    <td>{{ d.tmax if d.tmax is not none else "_" }} °C</td>
+                                                    <td>{{ d.rain if d.rain is not none else "_" }} mm</td>
+                                                </tr>
+                                                {% endfor %}
+                                            </tbody>
+                                        </table>
+                                    {% else %}
+                                        <p class="text-muted mb-0">No forecast.</p>
+                                    {% endif %}
+                                {% endif %}
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

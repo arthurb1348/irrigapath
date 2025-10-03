@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Plantings | IrrigaPath{% endblock %}
+{% block content %}
+<h1 class="h4">Plantings</h1>
+<form class="row g-2 mb-3" method="post" action="/plantings/new">
+    <div class="col-md-3">
+        <select class="form-select" name="parcel_id" required>
+            <option value="" disabled selected>Parcel</option>
+            {% for p in parcels %}<option value="{{p.id}}">{{p.name}}</option>{% endfor %}
+        </select>
+    </div>
+    <div class="col-md-3">
+        <select class="form-select" name="crop_id" required>
+            <option value="" disabled selected>Crop</option>
+            {% for c in crops %}<option value="{{c.id}}">{{c.name}}</option>{% endfor %}
+        </select>
+    </div>
+    <div class="col-md-3"><input class="form-control" name="sowing_date" placeholder="Sowing date" type="date" required></div>
+    <div class="col-md-3"><button class="btn btn-success w-100">Add</button></div>
+</form>
+<table class="table table-striped table-sm">
+    <thead><tr><th>Parcel</th><th>Crop</th><th>Sowing</th><th>Estimated harvest</th></tr></thead>
+    <tbody>
+        {% for pl, parcel, crop in plantings %}
+        <tr>
+            <td>{{ parcel.name }}</td>
+            <td>{{ crop.name }}</td>
+            <td>{{ pl.sowing_date }}</td>
+            <td>{{ pl.expected_harvest_date or '_' }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4">No planting found</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

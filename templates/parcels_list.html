@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+{% block title %}Parcels | IrrigaPath{% endblock %}
+{% block content %}
+<h1 class="h4">Parcels</h1>
+
+<form method="post" action="{{ url_for('parcels_new') }}" class="row gy-2 gx-2 align-items-end">
+    <div class="col-md-3">
+        <label class="form-label">Name</label>
+        <input name="name" class="form-control" required>
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">Latitude</label>
+        <input id="latitude" name="latitude" class="form-control" placeholder="e.g. 44.84">
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">Longitude</label>
+        <input id="longitude" name="longitude" class="form-control" placeholder="e.g. -0.57">
+    </div>
+    <div class="col-md-2">
+        <label class="form-label">Area (ha)</label>
+        <input name="area_ha" type="number" step="0.01" class="form-control">
+    </div>
+    <div class="col-md-1 d-grid">
+        <button class="btn btn-success" type="submit">Add</button>
+    </div>
+
+    <div class="col-12">
+        <button type="button" class="btn btn-outline-success" data-bs-toggle="modal" data-bs-target="#pickOnMap">Pick parcel location on map</button>
+    </div>
+</form>
+
+<div class="modal fade" id="pickOnMap" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Pick parcel location</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-o">
+                <div id="parcelMap"></div>
+            </div>
+            <div class="modal-footer">
+                <small class="text-muted me-auto">Click to place a marker, drag to adjust. Fields will be filled automatically.</small>
+                <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<table class="table table-striped table-sm">
+    <thead><tr><th>Name</th><th>Lat</th><th>Lon</th><th>Area (ha)</th><th>Delete</th></tr></thead>
+    <tbody>
+        {% for p in parcels %}
+        <tr>
+            <td>{{ p.name }}</td>
+            <td>{{ p.latitude or '_' }}</td>
+            <td>{{ p.longitude or '_' }}</td>
+            <td>{{ p.area_ha or '_' }}</td>
+            <td>
+                <form method="post" action="/parcels/{{p.id}}/delete" onsubmit="return confirm('Delete ?')">
+                    <button class="btn btn-sm btn-outline-danger">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5">No parcel found</td></tr>
+        {% endfor %}
+
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                let map, marker;
+
+                const modalEl = document.getElementById('pickOnMap');
+                modalEl.addEventListener('shown.bs.modal', () => {
+
+                    if (!map){
+                        map = L.map('parcelMap').setView([46.6, 2.5], 5);
+                        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
+                            maxZoom: 19,
+                            attribution: '&copy; OpenStreetMap contributors'
+                        }).addTo(map);
+
+                        function updateInputs(latlng) {
+                            document.getElementById('latitude').value = latlng.lat.toFixed(6)
+                            document.getElementById('longitude').value = latlng.lng.toFixed(6)
+                        }
+
+                        function setMarker(latlng) {
+                            if (marker) {
+                                marker.setLatLng(latlng);
+                            } else {
+                                marker = L.marker(latlng, { draggable: true }).addTo(map);
+                                marker.on('dragend', e => updateInputs(e.target.getLatLng()));
+                            }
+                            updateInputs(latlng);
+                        }
+
+                        map.on('click', e => setMarker(e.latlng));
+
+                        const lat = parseFloat(document.getElementById('latitude').value);
+                        const lng = parseFloat(document.getElementById('longitude').value);
+                        if (!isNaN(lat) && !isNaN(lng)) {
+                            map.setView([lat, lng], 13);
+                            setMarker({lat, lng});
+                        }
+                        setTimeout(() => map.invalidateSize(), 200);
+                    } else {
+                        setTimeout(() => map.invalidateSize(), 200);
+                    }
+                });
+            });
+        </script>
+    </tbody>
+</table>
+
+
+
+{% endblock %}

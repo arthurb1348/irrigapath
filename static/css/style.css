@@ -1,0 +1,92 @@
+html, body {
+    height: 100%;
+}
+
+body {
+  font-family: "Segoe UI", Roboto, sans-serif;
+  background-color: #f5f5dc;
+  color: #2e2e2e;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+footer {
+    flex-shrink: 0;
+    margin-top: auto;
+}
+
+.navbar {
+    background-color: #2e7d32; 
+    padding-top: 4px; 
+    padding-bottom: 4px; 
+}
+
+.navbar-brand img#logo {
+    height: 48px;
+    width: auto;
+    display: block;
+}
+
+.navbar-dark .navbar-brand { 
+    color:#fff;
+    font-weight:600;
+}
+
+.navbar-dark .nav-link {
+    color: rgba(255,255,255,0.9);
+}
+
+.navbar-dark .nav-link:hover {
+    color:#fff;
+}
+
+.navbar .btn { 
+    border-radius: 20px;
+    font-size: 0.9rem;
+}
+
+.btn-outline-light:hover { 
+    background-color:#66bb6a;
+    border-color:#66bb6a; 
+}
+
+h1,h2,h3,h4 {
+    color:#2e7d32;
+}
+
+.card { 
+    border:1px solid #8d6e63;
+    border-radius:12px;
+    box-shadow:0 3px 6px rgba(0,0,0,.1);
+}
+
+.card-header {
+    background-color:#66bb6a;
+    color:#fff;
+    font-weight:700;
+}
+
+a {
+    color:#2e7d32;
+    text-decoration:none;
+}
+
+a:hover {
+    color:#66bb6a;
+    text-decoration:underline;
+}
+
+footer {
+    background-color:#2e7d32;
+    color:#fff;
+    padding:.75rem 0;
+}
+
+#parcelMap {
+    height: 500px;
+}
