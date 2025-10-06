@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}Edit Crop | IrrigaPath{% endblock %}
+{% block content %}
+<h1 class="h4">Edit crop</h1>
+
+<form method="post" action="{{ url_for('crops_edit', cid=crop.id) }}" class="row gy-2 gx-2 align-items-end">
+    <div class="col-md-6">
+        <label class="form-label">Name</label>
+        <input name="name" class="form-control" value="{{ crop.name }}" required>
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">Default duration (days)</label>
+        <input name="duration" type="number" min="0" step="1" class="form-control"
+            value="{{ crop.default_duration_days if crop.default_duration_days is not none }}">
+    </div>
+    <div class="col-md-3 d-grid">
+        <button class="btn btn-primary" type="submit">Save</button>
+    </div>
+    <div class="col-12 mt-2">
+        <a class="btn btn-outline-secondary" href="{{ url_for('crops_list') }}">Cancel</a>
+    </div>
+</form>
+{% endblock %}

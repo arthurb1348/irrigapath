@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}Edit Planting | IrrigaPath{% endblock %}
+{% block content %}
+<h1 class="h4">Edit planting</h1>
+
+<form method="post" action="{{ url_for('plantings_edit', plid=planting.id) }}" class="row gy-2 gx-2 align-items-end">
+    <div class="col-md-4">
+        <label class="form-label">Parcel</label>
+        <select name="parcel_id" class="form-select" required>
+            {% for p in parcels %}
+                <option value="{{ p.id }}" {% if p.id == planting.parcel_id %}selected{% endif %}>
+                    {{ p.name }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="col-md-4">
+        <label class="form-label">Crop</label>
+        <select name="crop_id" class="form-select" required>
+            {% for c in crops %}
+                <option value="{{ c.id }}" {% if c.id == planting.crop_id %}selected{% endif %}>
+                    {{ c.name }}
+                </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="col-md-2">
+        <label class="form-label">Sowing date</label>
+        <input type="date" name="sowing_date" class="form-control" value="{{ planting.sowing_date or '' }}">
+    </div>
+
+    <div class="col-md-2">
+        <label class="form-label">Expected harvest</label>
+        <input type="date" name="expected_harvest_date" class="form-control" value="{{ planting.expected_harvest_date or '' }}">
+    </div>
+
+    <div class="col-12 d-flex gap-2 mt-3">
+        <button class="btn btn-primary" type="submit">Save</button>
+        <a class="btn btn-outline-secondary" href="{{ url_for('plantings_list') }}">Cancel</a>
+    </div>
+</form>
+{% endblock %}
