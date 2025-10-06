@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+{% block title %}Edit Parcel | IrrigaPath{% endblock %}
+{% block content %}
+<h1 class="h4">Edit parcel</h1>
+
+<form method="post" action="{{ url_for('parcels_edit', pid=parcel.id) }}" class="row gy-2 gx-2 align-items-end">
+    <div class="col-md-3">
+        <label class="form-label">Name</label>
+        <input name="name" class="form-control" value="{{ parcel.name }}" required>
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">Latitude</label>
+        <input id="latitude" name="latitude" class="form-control" placeholder="e.g. 44.84" value="{{ parcel.latitude or '' }}">
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">Longitude</label>
+        <input id="longitude" name="longitude" class="form-control" placeholder="e.g. -0.57" value="{{ parcel.longitude or '' }}">
+    </div>
+    <div class="col-md-2">
+        <label class="form-label">Area (ha)</label>
+        <input name="area_ha" type="number" step="0.01" class="form-control" value="{{ parcel.area_ha or '' }}">
+    </div>
+
+    <div class="col-md-1 d-grid">
+        <button class="btn btn-primary" type="submit">Save</button>
+    </div>
+
+    <div class="col-12 d-flex gap-2">
+        <button type="button" class="btn btn-outline-success" data-bs-toggle="modal" data-bs-target="#pickOnMapEdit">
+        Pick parcel location on map
+        </button>
+        <a class="btn btn-outline-secondary" href="{{ url_for('parcels_list') }}">Cancel</a>
+    </div>
+</form>
+
+<div class="modal fade" id="pickOnMapEdit" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Pick parcel location</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-0">
+                <div id="parcelMapEdit" style="height: 65vh;"></div>
+            </div>
+            <div class="modal-footer">
+                <small class="text-muted me-auto">Click to place a marker, drag to adjust. Fields will be filled automatically.</small>
+                <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    let map, marker;
+
+    const modalEl = document.getElementById('pickOnMapEdit');
+    modalEl.addEventListener('shown.bs.modal', () => {
+        if (!map) {
+        map = L.map('parcelMapEdit').setView([46.6, 2.5], 5);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
+
+        function updateInputs(latlng) {
+            document.getElementById('latitude').value = latlng.lat.toFixed(6);
+            document.getElementById('longitude').value = latlng.lng.toFixed(6);
+        }
+
+        function setMarker(latlng) {
+            if (marker) {
+            marker.setLatLng(latlng);
+            } else {
+            marker = L.marker(latlng, { draggable: true }).addTo(map);
+            marker.on('dragend', e => updateInputs(e.target.getLatLng()));
+            }
+            updateInputs(latlng);
+        }
+
+        map.on('click', e => setMarker(e.latlng));
+
+        // Center on existing coords if present
+        const latVal = parseFloat(document.getElementById('latitude').value);
+        const lngVal = parseFloat(document.getElementById('longitude').value);
+        if (!isNaN(latVal) && !isNaN(lngVal)) {
+            map.setView([latVal, lngVal], 13);
+            setMarker({ lat: latVal, lng: lngVal });
+        }
+
+        setTimeout(() => map.invalidateSize(), 200);
+        } else {
+        setTimeout(() => map.invalidateSize(), 200);
+        }
+    });
+});
+</script>
+{% endblock %}

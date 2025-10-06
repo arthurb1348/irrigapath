@@ -28,6 +28,14 @@ class User(db.Model, UserMixin):
         passive_deletes=True,
     )
 
+    crops = db.relationship(
+        "Crop",
+        backref=db.backref("owner", lazy=True),
+        lazy=True,
+        cascade="all, delete-orphan",
+        passive_deletes=True,
+    )
+
     # Hash and store the password.
     def set_password(self, password: str) -> None:
         self.password_hash = generate_password_hash(password)
@@ -44,9 +52,13 @@ class User(db.Model, UserMixin):
 class Crop(db.Model):
 
     __tablename__ = "crops"
+    __table_args__ = (
+        db.UniqueConstraint("user_id", "name", name="uq_crop_user_name"),
+    )
 
     id = db.Column(db.Integer, primary_key=True)
-    name = db.Column(db.String(120), unique=True, nullable=False)
+    name = db.Column(db.String(120), nullable=False)
+    user_id = db.Column(db.Integer, db.ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
     default_duration_days = db.Column(db.Integer, nullable=True)
 
     plantings = db.relationship(
