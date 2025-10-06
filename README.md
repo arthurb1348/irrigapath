@@ -57,6 +57,7 @@ Deleting a crop also cascades to its plantings.
 
 ## Project Structure  
 .
+├── .gitignore **Git ignore rules (venv, cache, instance files)**
 ├── app.py **Main Flask application (routes, configuration, and app factory)**  
 ├── instance **Contains the SQLite database and other runtime files**  
 │   └── irrigapath.db  
