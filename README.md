@@ -6,7 +6,7 @@
 
 ## Description
 
-**IrrigaPath** is a Flask-based web application designed to help farmers and growers plan, track, and optimize their fields and irrigation schedules. 
+**IrrigaPath** is a Flask-based web application designed to help farmers and growers plan, track, and optimize their fields and irrigation schedules.  
 I wanted this project to serve as a bridge between my past experience as an agricultural worker and my future career in computer science.  
 It combines parcel management, crop planning, planting tracking, irrigation logging, and local weather forecasting into a single simple interface.
 
