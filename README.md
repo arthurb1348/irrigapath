@@ -56,8 +56,8 @@ Deleting a crop also cascades to its plantings.
 ---
 
 ## Project Structure  
-.
-├── .gitignore **Git ignore rules (venv, cache, instance files)**
+.  
+├── .gitignore **Git ignore rules (venv, cache, instance files)**  
 ├── app.py **Main Flask application (routes, configuration, and app factory)**  
 ├── instance **Contains the SQLite database and other runtime files**  
 │   └── irrigapath.db  
@@ -72,19 +72,19 @@ Deleting a crop also cascades to its plantings.
 │   ├── css **Custom stylesheets**  
 │   └── img **Images or icons**  
 ├── templates **Jinja2 HTML templates**  
-│   ├── auth_login.html
-│   ├── auth_register.html
-│   ├── base.html
-│   ├── crop_edit.html
-│   ├── crops_list.html
-│   ├── dashboard.html
-│   ├── index.html
-│   ├── irrigation_edit.html
-│   ├── irrigation_list.html
-│   ├── parcel_edit.html
-│   ├── parcels_list.html
-│   ├── planting_edit.html
-│   └── plantings_list.html
+│   ├── auth_login.html  
+│   ├── auth_register.html  
+│   ├── base.html  
+│   ├── crop_edit.html  
+│   ├── crops_list.html  
+│   ├── dashboard.html  
+│   ├── index.html  
+│   ├── irrigation_edit.html  
+│   ├── irrigation_list.html  
+│   ├── parcel_edit.html  
+│   ├── parcels_list.html  
+│   ├── planting_edit.html  
+│   └── plantings_list.html  
 ├── tests **Unit and integration tests**  
 │   ├── conftest.py **Shared fixtures (test app and test database setup)**  
 │   └── test_weather.py **Weather API test**  
